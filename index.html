@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Pre-JAMB CBT Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./PrePa_favicon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+<body class="min-h-screen text-slate-900 app-shell" data-page="login">
+  <header class="topbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div class="brand-lockup">
+        <img src="./logo 1.png" class="brand-mark" alt="JAMB CBT Simulator logo" />
+        <div>
+          <p class="brand-title">JAMB CBT Simulator</p>
+          <p class="brand-subtitle">Professional computer based testing practice environment.</p>
+        </div>
+      </div>
+      <div class="status-chip hidden md:inline-flex">
+        <i class="bi bi-shield-check text-[var(--accent)]"></i>
+        <span>Autosave enabled</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="grid xl:grid-cols-[1.2fr_0.8fr] gap-6 items-stretch">
+      <section class="hero-card animate-fade-in">
+        <span class="eyebrow"><i class="bi bi-stars"></i> Exam Ready</span>
+        <h1 class="display-title">A polished JAMB mock experience that feels serious, fast, and credible.</h1>
+        <p class="display-copy">
+          Prepare in a clean timed workspace built to mirror real exam pressure. Candidate identity,
+          subject choices, timing, and answers are stored locally so sessions can resume without friction.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-8">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-person-vcard"></i></div>
+            <h3>Candidate Profile</h3>
+            <p>Structured login with reusable registration details and seamless return flow.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-journal-check"></i></div>
+            <h3>160 Question Session</h3>
+            <p>English plus three optional subjects with strict timing and persistent progress.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-bar-chart-line"></i></div>
+            <h3>Results & Admin</h3>
+            <p>Performance breakdown, export tools, and dashboard access for review and control.</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4 mt-8">
+          <div class="feature-card">
+            <h4 class="text-base font-semibold mb-2">What candidates get</h4>
+            <div class="info-list">
+              <div class="info-row"><i class="bi bi-check2-circle"></i><span>Professional interface with clear focus states and readable hierarchy.</span></div>
+              <div class="info-row"><i class="bi bi-check2-circle"></i><span>Resume support after refresh or interruption without losing answers.</span></div>
+              <div class="info-row"><i class="bi bi-check2-circle"></i><span>Subject based randomization and automated scoring after submission.</span></div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <h4 class="text-base font-semibold mb-2">Session standards</h4>
+            <div class="info-list">
+              <div class="info-row"><i class="bi bi-clock-history"></i><span>2 hour countdown with direct visibility throughout the exam.</span></div>
+              <div class="info-row"><i class="bi bi-grid-3x3-gap"></i><span>Question palette for quick movement across the exam.</span></div>
+              <div class="info-row"><i class="bi bi-file-earmark-lock2"></i><span>Local privacy with no backend dependency required to begin.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-panel form-shell animate-scale-in">
+        <div class="relative z-10">
+          <span class="eyebrow"><i class="bi bi-person-badge"></i> Candidate Access</span>
+          <h2 class="form-title mt-5">Create your candidate profile</h2>
+          <p class="form-subtitle">Use your full name and email to start a session or resume an unfinished one.</p>
+
+          <form id="login-form" class="mt-8 space-y-5">
+            <div class="field-group">
+              <label class="field-label" for="full-name">Full Name</label>
+              <input id="full-name" type="text" class="field-input" placeholder="Jane Doe" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="email">Email Address</label>
+              <input id="email" type="email" class="field-input" placeholder="you@example.com" required />
+            </div>
+            <p id="login-error" class="text-sm text-[var(--danger)] min-h-[1.25rem]"></p>
+            <button type="submit" class="action-btn action-btn--primary w-full inline-flex items-center justify-center gap-2">
+              <i class="bi bi-arrow-right-circle"></i>
+              <span>Continue to Subject Selection</span>
+            </button>
+            <button id="continue-btn" type="button" class="action-btn action-btn--secondary w-full inline-flex items-center justify-center gap-2 hidden">
+              <i class="bi bi-arrow-clockwise"></i>
+              <span>Resume Current Exam</span>
+            </button>
+          </form>
+
+          <div class="mt-8 grid sm:grid-cols-3 gap-3">
+            <div class="metric-pill">
+              <i class="bi bi-hourglass-split text-[var(--accent)]"></i>
+              <span><strong>2 hrs</strong> timed session</span>
+            </div>
+            <div class="metric-pill">
+              <i class="bi bi-collection text-[var(--accent)]"></i>
+              <span><strong>4 subjects</strong> per exam</span>
+            </div>
+            <div class="metric-pill">
+              <i class="bi bi-save2 text-[var(--accent)]"></i>
+              <span><strong>Auto-save</strong> protected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

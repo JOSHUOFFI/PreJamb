@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="./style.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script defer src="./xlsx.js"></script>
+<script defer src="./html2pdf.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<!-- favicon -->
+ <link rel="icon" type="image/png" sizes="16x16" href="./PrePa_favicon.png">
+</head>
+<body class="min-vh-100 bg-light text-dark">
+<header class="bg-white shadow-sm position-sticky top-0" style="z-index: 1000;">
+  <div class="container px-4 py-3 d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-3 d-flex align-items-center justify-content-center fw-bold shadow-sm text-white" style="width:40px;height:40px;background:var(--primary-color)">Pp</div>
+      <div class="lh-sm">
+        <h1 class="h6 fw-bold mb-0 text-primary-emphasis brand-title">PrePa Admin</h1>
+        <p class="text-muted small mb-0 d-none d-md-block admin-meta">Result Management System</p>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <button onclick="window.location.href='index.html'" class="btn btn-outline-secondary btn-sm">Home</button>
+      <button id="logout-btn" class="btn btn-primary btn-sm">Logout</button>
+    </div>
+  </div>
+</header>
+<main class="container py-4">
+  <section id="login-section" class="row g-4 align-items-center justify-content-center py-5">
+    <div class="col-md-5 animate-scale-in">
+      <div class="card p-4 p-md-5 border-0 shadow-lg hover-lift">
+        <div class="text-center mb-4">
+          <div class="icon-circle mx-auto mb-3 pulse-primary">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+          <h2 class="h4 fw-bold admin-title">Admin Login</h2>
+          <p class="text-muted small admin-meta">Please enter your credentials to access results</p>
+        </div>
+        <form id="admin-login" class="d-grid gap-4">
+          <div class="animate-fade-in stagger-1">
+            <label class="form-label small fw-bold text-muted d-flex align-items-center gap-2">
+              <i class="bi bi-person-badge"></i> Admin ID
+            </label>
+            <input id="admin-id" type="text" placeholder="e.g. admin1" class="form-control form-control-lg fs-6 input-focus-effect">
+          </div>
+          <div class="animate-fade-in stagger-2">
+            <label class="form-label small fw-bold text-muted d-flex align-items-center gap-2">
+              <i class="bi bi-key-fill"></i> Password
+            </label>
+            <input id="admin-password" type="password" placeholder="********" class="form-control form-control-lg fs-6 input-focus-effect">
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg mt-2 d-flex align-items-center justify-content-center gap-2 animate-fade-in stagger-3">
+            <i class="bi bi-box-arrow-in-right"></i> Login Securely
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section id="dashboard-section" class="d-none">
+    <div class="row g-4">
+      <!-- Upload Questions Card -->
+      <div class="col-lg-4 animate-fade-in">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-4">
+              <i class="bi bi-cloud-upload text-primary fs-5"></i>
+              <h2 class="h5 fw-bold mb-0 admin-title">Upload Questions</h2>
+            </div>
+            <p class="text-muted small mb-4 admin-meta">Upload a .docx file with questions. Use the format: <br><strong>Q: Question text<br>A) Option 1<br>B) Option 2<br>C) Option 3<br>D) Option 4<br>Ans: Option 2</strong></p>
+            
+            <form id="upload-form" class="d-grid gap-3">
+              <div>
+                <label class="form-label small fw-bold text-muted">Select Subject</label>
+                <select id="upload-subject" required class="form-select form-select-sm input-focus-effect">
+                  <option value="" disabled selected>Choose Subject</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="English">English</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Biology">Biology</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label small fw-bold text-muted">Word Document (.docx)</label>
+                <input type="file" id="docx-file" accept=".docx" required class="form-control form-control-sm input-focus-effect">
+              </div>
+              <button type="submit" id="upload-btn" class="btn btn-primary btn-sm d-flex align-items-center justify-content-center gap-2 disabled">
+                <i class="bi bi-file-earmark-arrow-up"></i> Upload & Convert
+              </button>
+            </form>
+            <hr class="my-4">
+            <div class="d-grid gap-2">
+              <button id="download-questions-btn" class="btn btn-outline-success btn-sm d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-download"></i> Save to questions.js
+              </button>
+              <button id="reset-questions-btn" class="btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-arrow-counterclockwise"></i> Reset Defaults
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Records Table -->
+      <div class="col-lg-8 animate-fade-in">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-table text-primary fs-5"></i>
+              <h2 class="h5 fw-bold mb-0 admin-title">Exam Records</h2>
+            </div>
+              <div class="badge bg-primary-subtle text-primary px-3 py-2" id="result-count"></div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                    <th>Date</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="result-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- View Result Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header border-bottom-0 pb-0">
+        <h5 class="modal-title fw-bold" id="viewModalLabel">Result Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-2" id="modal-content">
+        <!-- Content will be injected here -->
+      </div>
+      <div class="modal-footer border-top-0">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary px-4" id="modal-print-btn">Print Result</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-container" class="d-none"></div>
+
+<script src="questions.js"></script>
+<script defer src="admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

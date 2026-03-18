@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Selection | JAMB CBT Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./PrePa_favicon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900" data-page="subjects">
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="./logo 1.png" alt="Logo" class="w-10 h-10 rounded-lg shadow-sm" />
+        <div>
+          <h1 class="text-lg font-semibold">JAMB CBT Simulator</h1>
+          <p class="text-sm text-slate-500">Subject Selection</p>
+        </div>
+      </div>
+      <div class="text-sm text-slate-600">
+        Candidate: <span id="candidate-name" class="font-semibold"></span> | Reg: <span id="reg-no" class="font-semibold"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid lg:grid-cols-3 gap-8">
+      <section class="lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-sm p-8">
+          <h2 class="section-heading text-xl font-semibold mb-2">Choose Your Subjects</h2>
+          <p class="instruction-text text-sm text-slate-500 mb-6">English is compulsory. Select exactly 3 other subjects from the available categories.</p>
+
+          <form id="subject-form" class="space-y-6">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <fieldset class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <legend class="section-heading text-base font-semibold">Compulsory</legend>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="English" checked disabled />
+                  <span class="instruction-text text-sm">English Language</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <legend class="section-heading text-base font-semibold">Science</legend>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Mathematics" />
+                  <span class="instruction-text text-sm">Mathematics</span>
+                </label>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Physics" />
+                  <span class="instruction-text text-sm">Physics</span>
+                </label>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Chemistry" />
+                  <span class="instruction-text text-sm">Chemistry</span>
+                </label>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Biology" />
+                  <span class="instruction-text text-sm">Biology</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <legend class="section-heading text-base font-semibold">Arts</legend>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="CRS" />
+                  <span class="instruction-text text-sm">CRS</span>
+                </label>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Government" />
+                  <span class="instruction-text text-sm">Government</span>
+                </label>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Literature" />
+                  <span class="instruction-text text-sm">Literature</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <legend class="section-heading text-base font-semibold">Commercial</legend>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Economics" />
+                  <span class="instruction-text text-sm">Economics</span>
+                </label>
+                <label class="flex items-center gap-3 mt-3">
+                  <input type="checkbox" class="subject-checkbox" value="Commerce" />
+                  <span class="instruction-text text-sm">Commerce</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <p id="subject-error" class="instruction-text text-sm text-red-600 min-h-5"></p>
+              <button id="start-exam-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700 transition" disabled>
+                <i class="bi bi-play-fill"></i> Start Exam
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <aside class="bg-white rounded-2xl shadow-sm p-8">
+        <h3 class="section-heading text-lg font-semibold mb-4">How It Works</h3>
+        <ul class="instruction-text space-y-3 text-sm text-slate-600">
+          <li class="flex items-start gap-3"><span class="mt-1 text-indigo-600"><i class="bi bi-1-circle-fill"></i></span>Select English + 3 other subjects.</li>
+          <li class="flex items-start gap-3"><span class="mt-1 text-indigo-600"><i class="bi bi-2-circle-fill"></i></span>You will answer 40 questions per subject (160 total).</li>
+          <li class="flex items-start gap-3"><span class="mt-1 text-indigo-600"><i class="bi bi-3-circle-fill"></i></span>Timer runs for 2 hours and auto-submits when time runs out.</li>
+          <li class="flex items-start gap-3"><span class="mt-1 text-indigo-600"><i class="bi bi-4-circle-fill"></i></span>Answers are auto-saved and you can navigate freely.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./questions.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
